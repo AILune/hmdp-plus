@@ -108,6 +108,10 @@ public class RabbitMQConfig {
     public RabbitTemplate rabbitTemplate(ConnectionFactory connectionFactory) {
         RabbitTemplate template = new RabbitTemplate(connectionFactory);
         template.setMessageConverter(new Jackson2JsonMessageConverter());
+        template.setMandatory(true);
+        template.setReturnCallback((message, replyCode, replyText, exchange, routingKey) ->
+                log.error("RabbitMQ returned message: replyCode={}, replyText={}, exchange={}, routingKey={}",
+                        replyCode, replyText, exchange, routingKey));
         return template;
     }
 

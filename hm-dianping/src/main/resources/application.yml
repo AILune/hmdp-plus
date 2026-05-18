@@ -25,6 +25,8 @@ spring:
     username: hmdp
     password: 123
     connection-timeout: 1s
+    publisher-confirm-type: correlated
+    publisher-returns: true
 #    listener:
 #      simple:
 #        acknowledge-mode: manual # 手动确认
@@ -34,8 +36,6 @@ spring:
 #          multiplier: 1
 #          max-attempts: 3
 #          stateless: false
-#      publisher-confirm-type: correlated
-#    publisher-returns: true
   jackson:
     default-property-inclusion: non_null # JSON处理时忽略非空字段
   cloud:
